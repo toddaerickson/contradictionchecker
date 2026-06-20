@@ -22,7 +22,7 @@ import sqlite3
 import uuid
 from collections.abc import AsyncGenerator, Callable
 from dataclasses import dataclass, replace
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -176,7 +176,7 @@ def _progress_estimate(run: Any) -> str | None:
     """Human-readable time-remaining estimate; None when not enough data."""
     if not run.started_at or not run.n_pairs_gated or not run.n_pairs_judged:
         return None
-    elapsed = (datetime.now() - run.started_at).total_seconds()
+    elapsed = (datetime.now(UTC).replace(tzinfo=None) - run.started_at).total_seconds()
     if elapsed <= 0 or run.n_pairs_judged <= 0:
         return None
     rate = run.n_pairs_judged / elapsed
@@ -1914,7 +1914,7 @@ def create_app(
             request,
             "cc_drawer.html",
             {
-                "title": "Assertions",
+                "title": "Statements",
                 "body_template": "cc_assertions.html",
                 "htmx": True,
                 "active_tab": "assertions",
