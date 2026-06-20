@@ -27,7 +27,8 @@ return an empty assertions list.
 A definition is a sentence where the author tells you what a term means. Capture
 both formal and informal forms:
 
-- Formal: `"X" means …`, `X shall mean …`, `X refers to …`, `(the "X")`, `"X" is defined as …`.
+- Formal: `"X" means …`, `X means …` (bare, no quotes), `X shall mean …`, `X refers to …`,
+  `(the "X")`, `"X" is defined as …`.
 - Informal: `by X we mean …`, `an eligible Y is …`, `for purposes of this policy, X is …`,
   `we consider X to be …`.
 - Implicit / descriptive: a sentence whose function is to tell the reader what

@@ -16,7 +16,7 @@ import sqlite3
 import uuid
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, Literal
 
 from consistency_checker.audit.reviewer import DetectorType, ReviewerVerdict, ReviewerVerdictLabel
@@ -234,7 +234,7 @@ class AuditLogger:
         a user force-cleared this run while its worker was still alive, the clear
         already wrote ``failed`` and this finalisation must not flip it back.
         """
-        finished = datetime.now().isoformat(timespec="seconds")
+        finished = datetime.now(UTC).replace(tzinfo=None).isoformat(timespec="seconds")
         with self._conn:
             self._conn.execute(
                 "UPDATE pipeline_runs SET finished_at = ?, n_files_total = ?, "
@@ -276,7 +276,7 @@ class AuditLogger:
                 (run_id,),
             ).fetchone()[0]
             n_findings = int(pair_count) + int(mp_count)
-        finished = datetime.now().isoformat(timespec="seconds")
+        finished = datetime.now(UTC).replace(tzinfo=None).isoformat(timespec="seconds")
         with self._conn:
             # Write-once terminal state: a run already force-cleared to 'failed'
             # (or otherwise terminal) must not be flipped by a late finalisation.
@@ -307,7 +307,9 @@ class AuditLogger:
         # status; whichever reaches a terminal state first wins. A non-terminal
         # transition ('pending'->'running') stays unconditional.
         finished_at = (
-            datetime.now().isoformat(timespec="seconds") if status in ("done", "failed") else None
+            datetime.now(UTC).replace(tzinfo=None).isoformat(timespec="seconds")
+            if status in ("done", "failed")
+            else None
         )
         with self._conn:
             if finished_at is not None:
