@@ -57,7 +57,10 @@ class SentenceTransformerEmbedder:
 
     @property
     def dim(self) -> int:
-        return int(self._model.get_sentence_embedding_dimension())
+        dim = self._model.get_embedding_dimension()
+        if dim is None:
+            raise ValueError("embedding model does not report its output dimension")
+        return int(dim)
 
     def embed_texts(self, texts: list[str]) -> NDArray[np.float32]:
         if not texts:

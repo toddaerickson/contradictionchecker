@@ -228,6 +228,17 @@ def test_rebuild_index_from_sqlite_matches_original(tmp_path: Path) -> None:
     assert r1[0][0][0] == r2[0][0][0]
 
 
+def test_sentence_transformer_dim_raises_when_model_reports_none() -> None:
+    class _NoDimModel:
+        def get_embedding_dimension(self) -> None:
+            return None
+
+    embedder = SentenceTransformerEmbedder.__new__(SentenceTransformerEmbedder)
+    embedder._model = _NoDimModel()  # type: ignore[assignment]
+    with pytest.raises(ValueError, match="output dimension"):
+        _ = embedder.dim
+
+
 # --- live model test (gated) ------------------------------------------------
 
 
