@@ -6,7 +6,7 @@
 uv sync
 ```
 
-This creates `.venv/` and installs runtime + dev dependencies pinned in `uv.lock`. Python 3.11+ is required (pinned via `.python-version`).
+This creates `.venv/` and installs runtime + dev dependencies pinned in `uv.lock`. Python 3.11.5+ is required (pinned via `.python-version`).
 
 ## Local checks
 

@@ -73,14 +73,14 @@ Install Tesseract: `apt install tesseract-ocr` (Debian/Ubuntu), `brew install te
 
 ## 2. Python toolchain
 
-Required: **Python 3.11 or newer**. Corporate Linux images often ship 3.9
+Required: **Python 3.11.5 or newer**. Corporate Linux images often ship 3.9
 or 3.10. Check first:
 
 ```sh
 python3 --version
 ```
 
-If you don't have 3.11+:
+If you don't have 3.11.5+:
 
 - **Preferred:** install via [`uv`](https://docs.astral.sh/uv/) which
   manages its own Python interpreters and is a single static binary —

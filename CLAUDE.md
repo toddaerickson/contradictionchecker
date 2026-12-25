@@ -4,7 +4,7 @@ Guidance for Claude Code sessions working on this repository.
 
 ## Project shape
 
-`consistency-checker` is a Python 3.11+ tool that detects internal contradictions across a corpus of documents. The pipeline is **two-stage**: a DeBERTa NLI gate (cheap, high-recall) feeds an LLM judge (structured JSON output, high-precision).
+`consistency-checker` is a Python 3.11.5+ tool that detects internal contradictions across a corpus of documents. The pipeline is **two-stage**: a DeBERTa NLI gate (cheap, high-recall) feeds an LLM judge (structured JSON output, high-precision).
 
 Architecture rules to preserve:
 
