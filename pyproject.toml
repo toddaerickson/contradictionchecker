@@ -3,7 +3,7 @@ name = "consistency-checker"
 version = "0.4.1"
 description = "Detects internal contradictions across a corpus of documents using a two-stage NLI + LLM pipeline."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Todd Erickson" }]
